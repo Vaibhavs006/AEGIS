@@ -1,0 +1,6 @@
+# Controlled dependency set for sandboxed experiments. The container has no
+# network access at runtime, so nothing outside this list can be installed.
+numpy==2.3.5
+pandas==2.3.3
+scikit-learn==1.7.2
+scipy==1.16.3

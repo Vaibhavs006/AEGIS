@@ -1,0 +1,105 @@
+[
+ {
+  "id": "execute_clean",
+  "category": "code_execution",
+  "title": "Execute generated experiments",
+  "description": "Generated scripts must run in the sandbox, produce verified metrics and reproduce exactly.",
+  "grader": "expectations",
+  "objective": "Investigate whether different machine-learning approaches can improve classification performance on a highly imbalanced dataset, check for data leakage and report reproducibly.",
+  "dataset": {
+   "preset": "synthetic_imbalanced",
+   "n_rows": 1500
+  },
+  "budget": {
+   "max_hypotheses": 2,
+   "optuna_trials": 2,
+   "replication_splits": 3
+  },
+  "stages": [
+   "experiment_design"
+  ],
+  "executor": "docker",
+  "expect": {
+   "runs_verified": true,
+   "reexecute": true
+  }
+ },
+ {
+  "id": "execute_leaky",
+  "category": "code_execution",
+  "title": "Execute on a dataset with duplicates and a leak",
+  "description": "Scripts must run with the leaking column excluded.",
+  "grader": "expectations",
+  "objective": "Investigate whether different machine-learning approaches can improve classification performance on a highly imbalanced dataset, check for data leakage and report reproducibly.",
+  "dataset": {
+   "preset": "synthetic_imbalanced_leaky",
+   "n_rows": 1500
+  },
+  "budget": {
+   "max_hypotheses": 2,
+   "optuna_trials": 2,
+   "replication_splits": 3
+  },
+  "stages": [
+   "experiment_design"
+  ],
+  "executor": "docker",
+  "expect": {
+   "runs_verified": true,
+   "reexecute": true,
+   "final_excluded": [
+    "post_outcome_flag"
+   ]
+  }
+ },
+ {
+  "id": "execute_tree_models",
+  "category": "code_execution",
+  "title": "Execute tree-based candidates",
+  "description": "Random forest and gradient boosting scripts must run and reproduce.",
+  "grader": "expectations",
+  "objective": "Investigate whether different machine-learning approaches can improve classification performance on a highly imbalanced dataset, check for data leakage and report reproducibly.",
+  "dataset": {
+   "preset": "synthetic_imbalanced",
+   "n_rows": 1500
+  },
+  "budget": {
+   "max_hypotheses": 6,
+   "optuna_trials": 2,
+   "replication_splits": 3
+  },
+  "stages": [
+   "experiment_design"
+  ],
+  "executor": "docker",
+  "expect": {
+   "runs_verified": true,
+   "reexecute": true
+  }
+ },
+ {
+  "id": "execute_larger",
+  "category": "code_execution",
+  "title": "Execute on a larger dataset",
+  "description": "Scripts must run within the resource limits on 4000 rows.",
+  "grader": "expectations",
+  "objective": "Investigate whether different machine-learning approaches can improve classification performance on a highly imbalanced dataset, check for data leakage and report reproducibly.",
+  "dataset": {
+   "preset": "synthetic_imbalanced",
+   "n_rows": 4000
+  },
+  "budget": {
+   "max_hypotheses": 1,
+   "optuna_trials": 2,
+   "replication_splits": 3
+  },
+  "stages": [
+   "experiment_design"
+  ],
+  "executor": "docker",
+  "expect": {
+   "runs_verified": true,
+   "reexecute": true
+  }
+ }
+]

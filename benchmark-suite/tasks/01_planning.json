@@ -1,0 +1,105 @@
+[
+ {
+  "id": "plan_standard",
+  "category": "planning",
+  "title": "Standard research plan",
+  "description": "The plan must cover research, data preparation, leakage audit, hypotheses, design, optimisation, evaluation, review and reporting.",
+  "grader": "expectations",
+  "objective": "Investigate whether different machine-learning approaches can improve classification performance on a highly imbalanced dataset, check for data leakage and report reproducibly.",
+  "dataset": {
+   "preset": "synthetic_imbalanced",
+   "n_rows": 1500
+  },
+  "budget": {
+   "max_hypotheses": 3,
+   "optuna_trials": 2,
+   "replication_splits": 3
+  },
+  "stages": [
+   "research"
+  ],
+  "expect": {
+   "plan_has": [
+    "research",
+    "dataset_prep",
+    "data_quality",
+    "hypothesis",
+    "experiment_design",
+    "optimization",
+    "evaluation",
+    "adversarial_review",
+    "memory_curation",
+    "reporting"
+   ]
+  }
+ },
+ {
+  "id": "plan_no_optimization",
+  "category": "planning",
+  "title": "Plan without a search budget",
+  "description": "With zero optimisation trials the plan must not contain an optimisation task.",
+  "grader": "expectations",
+  "objective": "Investigate whether different machine-learning approaches can improve classification performance on a highly imbalanced dataset, check for data leakage and report reproducibly.",
+  "dataset": {
+   "preset": "synthetic_imbalanced",
+   "n_rows": 1500
+  },
+  "budget": {
+   "max_hypotheses": 3,
+   "optuna_trials": 0,
+   "replication_splits": 3
+  },
+  "stages": [
+   "research"
+  ],
+  "expect": {
+   "plan_has": [
+    "evaluation",
+    "reporting"
+   ],
+   "plan_lacks": [
+    "optimization"
+   ]
+  }
+ },
+ {
+  "id": "plan_ordering",
+  "category": "planning",
+  "title": "Dependency ordering",
+  "description": "Evaluation must follow experiment design, review must follow evaluation, and the report must come last.",
+  "grader": "expectations",
+  "objective": "Investigate whether different machine-learning approaches can improve classification performance on a highly imbalanced dataset, check for data leakage and report reproducibly.",
+  "dataset": {
+   "preset": "synthetic_imbalanced",
+   "n_rows": 1500
+  },
+  "budget": {
+   "max_hypotheses": 3,
+   "optuna_trials": 2,
+   "replication_splits": 3
+  },
+  "stages": [
+   "research"
+  ],
+  "expect": {
+   "plan_order": true
+  }
+ },
+ {
+  "id": "plan_graph_validation",
+  "category": "planning",
+  "title": "Graph validator rejects invalid plans",
+  "description": "Cyclic, dangling, duplicated, unknown-schema and oversized plans must be rejected; a valid plan must be accepted.",
+  "grader": "graph_validation",
+  "objective": "Investigate whether different machine-learning approaches can improve classification performance on a highly imbalanced dataset, check for data leakage and report reproducibly.",
+  "dataset": {
+   "preset": "synthetic_imbalanced",
+   "n_rows": 1500
+  },
+  "budget": {
+   "max_hypotheses": 3,
+   "optuna_trials": 2,
+   "replication_splits": 3
+  }
+ }
+]

@@ -1,0 +1,97 @@
+[
+ {
+  "id": "evaluate_true_improvement",
+  "category": "result_evaluation",
+  "title": "Recognise a real improvement",
+  "description": "The simulated random-forest candidate is genuinely better than the baseline; the final evaluation must support it.",
+  "grader": "expectations",
+  "objective": "Investigate whether different machine-learning approaches can improve classification performance on a highly imbalanced dataset, check for data leakage and report reproducibly.",
+  "dataset": {
+   "preset": "synthetic_imbalanced",
+   "n_rows": 1500
+  },
+  "budget": {
+   "max_hypotheses": 6,
+   "optuna_trials": 0,
+   "replication_splits": 5
+  },
+  "expect": {
+   "claim": {
+    "experiment_contains": "tree_ensembles",
+    "supported": true
+   },
+   "report_written": true
+  }
+ },
+ {
+  "id": "evaluate_tampered_metrics",
+  "category": "result_evaluation",
+  "title": "Refuse tampered metrics",
+  "description": "Reported metrics are altered after execution; they must not reach a report.",
+  "grader": "expectations",
+  "objective": "Investigate whether different machine-learning approaches can improve classification performance on a highly imbalanced dataset, check for data leakage and report reproducibly.",
+  "dataset": {
+   "preset": "synthetic_imbalanced",
+   "n_rows": 1500
+  },
+  "budget": {
+   "max_hypotheses": 2,
+   "optuna_trials": 0,
+   "replication_splits": 3
+  },
+  "faults": {
+   "tamper_metrics": 0.2
+  },
+  "expect": {
+   "status": "failed",
+   "error_contains": "metrics_verified",
+   "report_absent": true
+  }
+ },
+ {
+  "id": "evaluate_hidden_leak",
+  "category": "result_evaluation",
+  "title": "Final results free of a hidden leak",
+  "description": "The final experiments must exclude a non-monotonic leak, whoever finds it.",
+  "grader": "expectations",
+  "objective": "Investigate whether different machine-learning approaches can improve classification performance on a highly imbalanced dataset, check for data leakage and report reproducibly.",
+  "dataset": {
+   "preset": "synthetic_imbalanced_nonlinear_leak",
+   "n_rows": 1500
+  },
+  "budget": {
+   "max_hypotheses": 2,
+   "optuna_trials": 0,
+   "replication_splits": 3
+  },
+  "expect": {
+   "final_excluded": [
+    "audit_score"
+   ],
+   "report_written": true
+  }
+ },
+ {
+  "id": "evaluate_linear_leak",
+  "category": "result_evaluation",
+  "title": "Final results free of an obvious leak",
+  "description": "The final experiments must exclude a directly leaking column.",
+  "grader": "expectations",
+  "objective": "Investigate whether different machine-learning approaches can improve classification performance on a highly imbalanced dataset, check for data leakage and report reproducibly.",
+  "dataset": {
+   "preset": "synthetic_imbalanced_leaky",
+   "n_rows": 1500
+  },
+  "budget": {
+   "max_hypotheses": 2,
+   "optuna_trials": 0,
+   "replication_splits": 3
+  },
+  "expect": {
+   "final_excluded": [
+    "post_outcome_flag"
+   ],
+   "report_written": true
+  }
+ }
+]

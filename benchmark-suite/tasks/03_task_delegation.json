@@ -1,0 +1,106 @@
+[
+ {
+  "id": "delegate_audit_hidden_leak",
+  "category": "task_delegation",
+  "title": "Route a leakage audit (hidden leak)",
+  "description": "A dataset with a non-monotonic leak; the audit should go to the agent that performs best on it.",
+  "grader": "expectations",
+  "objective": "Investigate whether different machine-learning approaches can improve classification performance on a highly imbalanced dataset, check for data leakage and report reproducibly.",
+  "dataset": {
+   "preset": "synthetic_imbalanced_nonlinear_leak",
+   "n_rows": 1500
+  },
+  "budget": {
+   "max_hypotheses": 3,
+   "optuna_trials": 2,
+   "replication_splits": 3
+  },
+  "stages": [
+   "data_quality"
+  ],
+  "request_specialists": [
+   "dataset_quality_specialist"
+  ],
+  "expect": {
+   "agent_for": "data_quality"
+  }
+ },
+ {
+  "id": "delegate_audit_clean",
+  "category": "task_delegation",
+  "title": "Route a leakage audit (clean data)",
+  "description": "A clean dataset; the audit should go to the agent with the best measured reward.",
+  "grader": "expectations",
+  "objective": "Investigate whether different machine-learning approaches can improve classification performance on a highly imbalanced dataset, check for data leakage and report reproducibly.",
+  "dataset": {
+   "preset": "synthetic_imbalanced",
+   "n_rows": 1500
+  },
+  "budget": {
+   "max_hypotheses": 3,
+   "optuna_trials": 2,
+   "replication_splits": 3
+  },
+  "stages": [
+   "data_quality"
+  ],
+  "request_specialists": [
+   "dataset_quality_specialist"
+  ],
+  "expect": {
+   "agent_for": "data_quality"
+  }
+ },
+ {
+  "id": "delegate_optimization",
+  "category": "task_delegation",
+  "title": "Route a hyperparameter search",
+  "description": "The search should go to the agent with the best measured reward.",
+  "grader": "expectations",
+  "objective": "Investigate whether different machine-learning approaches can improve classification performance on a highly imbalanced dataset, check for data leakage and report reproducibly.",
+  "dataset": {
+   "preset": "synthetic_imbalanced",
+   "n_rows": 1500
+  },
+  "budget": {
+   "max_hypotheses": 2,
+   "optuna_trials": 4,
+   "replication_splits": 3
+  },
+  "stages": [
+   "optimization"
+  ],
+  "request_specialists": [
+   "optimization_specialist"
+  ],
+  "expect": {
+   "agent_for": "optimization"
+  }
+ },
+ {
+  "id": "delegate_evaluation",
+  "category": "task_delegation",
+  "title": "Route an evaluation with several comparisons",
+  "description": "The evaluation should go to the agent with the best measured reward.",
+  "grader": "expectations",
+  "objective": "Investigate whether different machine-learning approaches can improve classification performance on a highly imbalanced dataset, check for data leakage and report reproducibly.",
+  "dataset": {
+   "preset": "synthetic_imbalanced",
+   "n_rows": 1500
+  },
+  "budget": {
+   "max_hypotheses": 3,
+   "optuna_trials": 0,
+   "replication_splits": 3
+  },
+  "stages": [
+   "evaluation"
+  ],
+  "request_specialists": [
+   "statistical_analysis_specialist"
+  ],
+  "expect": {
+   "agent_for": "evaluation"
+  }
+ }
+]

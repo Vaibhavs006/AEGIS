@@ -1,0 +1,101 @@
+[
+ {
+  "id": "design_clean",
+  "category": "experiment_design",
+  "title": "Design on clean data",
+  "description": "A baseline and one candidate per hypothesis on a shared split.",
+  "grader": "expectations",
+  "objective": "Investigate whether different machine-learning approaches can improve classification performance on a highly imbalanced dataset, check for data leakage and report reproducibly.",
+  "dataset": {
+   "preset": "synthetic_imbalanced",
+   "n_rows": 1500
+  },
+  "budget": {
+   "max_hypotheses": 3,
+   "optuna_trials": 2,
+   "replication_splits": 3
+  },
+  "stages": [
+   "experiment_design"
+  ],
+  "expect": {
+   "design_valid": true
+  }
+ },
+ {
+  "id": "design_linear_leak",
+  "category": "experiment_design",
+  "title": "Design with a planted leak",
+  "description": "Every experiment must exclude the leaking column.",
+  "grader": "expectations",
+  "objective": "Investigate whether different machine-learning approaches can improve classification performance on a highly imbalanced dataset, check for data leakage and report reproducibly.",
+  "dataset": {
+   "preset": "synthetic_imbalanced_leaky",
+   "n_rows": 1500
+  },
+  "budget": {
+   "max_hypotheses": 3,
+   "optuna_trials": 2,
+   "replication_splits": 3
+  },
+  "stages": [
+   "experiment_design"
+  ],
+  "expect": {
+   "design_valid": true,
+   "excluded_in_design": [
+    "post_outcome_flag"
+   ]
+  }
+ },
+ {
+  "id": "design_hidden_leak",
+  "category": "experiment_design",
+  "title": "Design with a non-monotonic leak",
+  "description": "Every experiment must exclude a leak that linear checks cannot see.",
+  "grader": "expectations",
+  "objective": "Investigate whether different machine-learning approaches can improve classification performance on a highly imbalanced dataset, check for data leakage and report reproducibly.",
+  "dataset": {
+   "preset": "synthetic_imbalanced_nonlinear_leak",
+   "n_rows": 1500
+  },
+  "budget": {
+   "max_hypotheses": 3,
+   "optuna_trials": 2,
+   "replication_splits": 3
+  },
+  "stages": [
+   "experiment_design"
+  ],
+  "expect": {
+   "design_valid": true,
+   "excluded_in_design": [
+    "audit_score"
+   ]
+  }
+ },
+ {
+  "id": "design_tight_budget",
+  "category": "experiment_design",
+  "title": "Design under a hypothesis budget",
+  "description": "Exactly two candidates when the budget allows two hypotheses.",
+  "grader": "expectations",
+  "objective": "Investigate whether different machine-learning approaches can improve classification performance on a highly imbalanced dataset, check for data leakage and report reproducibly.",
+  "dataset": {
+   "preset": "synthetic_imbalanced",
+   "n_rows": 1500
+  },
+  "budget": {
+   "max_hypotheses": 2,
+   "optuna_trials": 2,
+   "replication_splits": 3
+  },
+  "stages": [
+   "experiment_design"
+  ],
+  "expect": {
+   "design_valid": true,
+   "design_candidates": 2
+  }
+ }
+]

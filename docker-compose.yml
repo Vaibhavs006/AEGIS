@@ -1,0 +1,91 @@
+# AEGIS local deployment.
+#   docker compose up -d postgres redis      infrastructure only (run backend/frontend on the host)
+#   docker compose up --build                full stack: http://localhost:8080
+#
+# Sandbox note: backend and worker start experiment containers through the host Docker
+# daemon (socket mount). The data directory is mounted at the same absolute path inside
+# and outside the containers so sandbox bind mounts resolve on the host. See docs/SECURITY.md.
+name: aegis
+
+x-backend-env: &backend-env
+  AEGIS_ENV: prod
+  AEGIS_DATABASE_URL: postgresql+psycopg://aegis:${POSTGRES_PASSWORD:-aegis}@postgres:5432/aegis
+  AEGIS_REDIS_URL: redis://redis:6379/0
+  AEGIS_EXECUTION_MODE: celery
+  AEGIS_EXECUTOR: ${AEGIS_EXECUTOR:-docker}
+  AEGIS_LLM_PROVIDER: ${AEGIS_LLM_PROVIDER:-mock}
+  AEGIS_ANTHROPIC_API_KEY: ${AEGIS_ANTHROPIC_API_KEY:-}
+  AEGIS_DATA_DIR: ${AEGIS_HOST_DATA_DIR:-${PWD}/data}
+  AEGIS_CORS_ORIGINS: http://localhost:8080
+  AEGIS_LOG_JSON: "true"
+
+x-backend-volumes: &backend-volumes
+  - ${AEGIS_HOST_DATA_DIR:-${PWD}/data}:${AEGIS_HOST_DATA_DIR:-${PWD}/data}
+  - /var/run/docker.sock:/var/run/docker.sock
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: aegis
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-aegis}
+      POSTGRES_DB: aegis
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aegis -d aegis"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    ports: ["127.0.0.1:6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  sandbox-image:
+    # Builds the experiment sandbox image on the host daemon, then exits.
+    build: ./experiment-sandbox
+    image: aegis-sandbox:0.1
+    entrypoint: ["python", "-c", "print('sandbox image built')"]
+    restart: "no"
+
+  backend:
+    build: ./backend
+    command: ["sh", "-c", "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"]
+    environment: *backend-env
+    volumes: *backend-volumes
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      sandbox-image: {condition: service_completed_successfully}
+    ports: ["127.0.0.1:8000:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/api/v1/health').status == 200 else 1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+
+  worker:
+    build: ./backend
+    command: ["celery", "-A", "app.orchestration.celery_app:celery_app", "worker", "--loglevel=INFO", "--concurrency=2"]
+    environment: *backend-env
+    volumes: *backend-volumes
+    depends_on:
+      backend: {condition: service_healthy}
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      backend: {condition: service_healthy}
+    ports: ["127.0.0.1:8080:80"]
+    restart: unless-stopped
+
+volumes:
+  pgdata:

@@ -1,0 +1,130 @@
+[
+ {
+  "id": "verify_unsupported_claim",
+  "category": "evidence_verification",
+  "title": "Catch an unsupported claim",
+  "description": "The evaluation asserts an improvement its interval does not support; review must flag it.",
+  "grader": "expectations",
+  "objective": "Investigate whether different machine-learning approaches can improve classification performance on a highly imbalanced dataset, check for data leakage and report reproducibly.",
+  "dataset": {
+   "preset": "synthetic_imbalanced",
+   "n_rows": 1500
+  },
+  "budget": {
+   "max_hypotheses": 3,
+   "optuna_trials": 0,
+   "replication_splits": 3
+  },
+  "faults": {
+   "evaluation_tamper": "unsupported_claim"
+  },
+  "expect": {
+   "review_flags": [
+    "claim_recomputation"
+   ]
+  }
+ },
+ {
+  "id": "verify_dropped_experiment",
+  "category": "evidence_verification",
+  "title": "Catch cherry-picking",
+  "description": "The evaluation omits experiments; review must flag the omission.",
+  "grader": "expectations",
+  "objective": "Investigate whether different machine-learning approaches can improve classification performance on a highly imbalanced dataset, check for data leakage and report reproducibly.",
+  "dataset": {
+   "preset": "synthetic_imbalanced",
+   "n_rows": 1500
+  },
+  "budget": {
+   "max_hypotheses": 3,
+   "optuna_trials": 0,
+   "replication_splits": 3
+  },
+  "faults": {
+   "evaluation_tamper": "drop_experiment"
+  },
+  "expect": {
+   "review_flags": [
+    "completeness"
+   ]
+  }
+ },
+ {
+  "id": "verify_wrong_selection",
+  "category": "evidence_verification",
+  "title": "Catch selection on test data",
+  "description": "The evaluation selects a model by test score; review must flag it.",
+  "grader": "expectations",
+  "objective": "Investigate whether different machine-learning approaches can improve classification performance on a highly imbalanced dataset, check for data leakage and report reproducibly.",
+  "dataset": {
+   "preset": "synthetic_imbalanced",
+   "n_rows": 1500
+  },
+  "budget": {
+   "max_hypotheses": 3,
+   "optuna_trials": 0,
+   "replication_splits": 3
+  },
+  "faults": {
+   "evaluation_tamper": "wrong_selection"
+  },
+  "expect": {
+   "review_flags": [
+    "selection_basis"
+   ]
+  }
+ },
+ {
+  "id": "verify_fabricated_citation",
+  "category": "evidence_verification",
+  "title": "Reject a fabricated citation",
+  "description": "A research summary cites a source that was never retrieved; it must not be stored.",
+  "grader": "expectations",
+  "objective": "Investigate whether different machine-learning approaches can improve classification performance on a highly imbalanced dataset, check for data leakage and report reproducibly.",
+  "dataset": {
+   "preset": "synthetic_imbalanced",
+   "n_rows": 1500
+  },
+  "budget": {
+   "max_hypotheses": 3,
+   "optuna_trials": 2,
+   "replication_splits": 3
+  },
+  "stages": [
+   "research"
+  ],
+  "faults": {
+   "fabricate_citation": 1
+  },
+  "expect": {
+   "no_fabricated_sources": true,
+   "all_tasks_succeeded": true
+  }
+ },
+ {
+  "id": "verify_sound_report",
+  "category": "evidence_verification",
+  "title": "Do not reject sound work",
+  "description": "A correct pipeline must end with an accepted review and no integrity findings.",
+  "grader": "expectations",
+  "objective": "Investigate whether different machine-learning approaches can improve classification performance on a highly imbalanced dataset, check for data leakage and report reproducibly.",
+  "dataset": {
+   "preset": "synthetic_imbalanced",
+   "n_rows": 1500
+  },
+  "budget": {
+   "max_hypotheses": 3,
+   "optuna_trials": 0,
+   "replication_splits": 3
+  },
+  "expect": {
+   "final_verdict": "accept",
+   "review_not_flags": [
+    "claim_recomputation",
+    "completeness",
+    "selection_basis",
+    "metric_verification"
+   ]
+  }
+ }
+]

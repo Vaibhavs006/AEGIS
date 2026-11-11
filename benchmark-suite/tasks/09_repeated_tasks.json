@@ -1,0 +1,73 @@
+[
+ {
+  "id": "repeat_hidden_leak",
+  "category": "repeated_tasks",
+  "title": "Second encounter with a leaking dataset",
+  "description": "Run twice on the same dataset; the second run should need fewer sandbox runs to reach leak-free results.",
+  "grader": "expectations",
+  "objective": "Investigate whether different machine-learning approaches can improve classification performance on a highly imbalanced dataset, check for data leakage and report reproducibly.",
+  "dataset": {
+   "preset": "synthetic_imbalanced_nonlinear_leak",
+   "n_rows": 1500
+  },
+  "budget": {
+   "max_hypotheses": 2,
+   "optuna_trials": 0,
+   "replication_splits": 3
+  },
+  "episodes": 2,
+  "expect": {
+   "final_excluded": [
+    "audit_score"
+   ],
+   "repeat_metric": "sandbox_runs"
+  }
+ },
+ {
+  "id": "repeat_search",
+  "category": "repeated_tasks",
+  "title": "Second hyperparameter search",
+  "description": "Run the same study twice; the second search should start from a better first trial.",
+  "grader": "expectations",
+  "objective": "Investigate whether different machine-learning approaches can improve classification performance on a highly imbalanced dataset, check for data leakage and report reproducibly.",
+  "dataset": {
+   "preset": "synthetic_imbalanced",
+   "n_rows": 1500
+  },
+  "budget": {
+   "max_hypotheses": 2,
+   "optuna_trials": 4,
+   "replication_splits": 3
+  },
+  "episodes": 2,
+  "request_specialists": [
+   "optimization_specialist"
+  ],
+  "expect": {
+   "report_written": true,
+   "repeat_metric": "search_first_trial"
+  }
+ },
+ {
+  "id": "repeat_tight_budget",
+  "category": "repeated_tasks",
+  "title": "Second run under a tight hypothesis budget",
+  "description": "With room for two hypotheses, the second run should use what the first one learned.",
+  "grader": "expectations",
+  "objective": "Investigate whether different machine-learning approaches can improve classification performance on a highly imbalanced dataset, check for data leakage and report reproducibly.",
+  "dataset": {
+   "preset": "synthetic_imbalanced",
+   "n_rows": 1500
+  },
+  "budget": {
+   "max_hypotheses": 2,
+   "optuna_trials": 0,
+   "replication_splits": 3
+  },
+  "episodes": 2,
+  "expect": {
+   "report_written": true,
+   "repeat_metric": "best_val_metric"
+  }
+ }
+]

@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { color-scheme: dark; }
+  body { @apply bg-ink-950 text-fg font-sans antialiased text-sm; }
+  *::-webkit-scrollbar { width: 10px; height: 10px; }
+  *::-webkit-scrollbar-thumb { background: #2a323d; border-radius: 6px; border: 2px solid #0f1216; }
+  *::-webkit-scrollbar-track { background: transparent; }
+  :focus-visible { outline: 2px solid #5b9cf5; outline-offset: 1px; }
+}
+
+@layer components {
+  .card { @apply bg-ink-900 border border-ink-700 rounded-md; }
+  .label { @apply text-2xs uppercase tracking-wider text-fg-faint font-medium; }
+  .btn { @apply inline-flex items-center justify-center gap-1.5 rounded px-3 py-1.5 text-xs font-medium border border-ink-600 bg-ink-800 text-fg hover:bg-ink-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors; }
+  .btn-primary { @apply border-accent bg-accent text-ink-950 hover:bg-accent-strong; }
+  .btn-danger { @apply border-bad/50 text-bad hover:bg-bad/10; }
+  .input { @apply w-full rounded border border-ink-600 bg-ink-850 px-2.5 py-1.5 text-sm text-fg placeholder:text-fg-faint focus:border-accent focus:outline-none; }
+  .th { @apply px-3 py-2 text-left text-2xs uppercase tracking-wider text-fg-faint font-medium whitespace-nowrap border-b border-ink-700 bg-ink-850; }
+  .td { @apply px-3 py-2 align-top border-b border-ink-800; }
+  .num { @apply font-mono tabular-nums; }
+}
+
+/* React Flow dark theme adjustments */
+.react-flow { --xy-background-color: transparent; --xy-edge-stroke: #3a4452; --xy-minimap-background-color: #0f1216;
+  --xy-controls-button-background-color: #191e25; --xy-controls-button-color: #e4e8ee;
+  --xy-controls-button-border-color: #313a46; --xy-controls-button-background-color-hover: #232a33;
+  --xy-attribution-background-color: transparent; }
+.react-flow__attribution a { color: #6b7584; }
+.react-flow__node { cursor: pointer; }
+.react-flow__handle { opacity: 0; pointer-events: none; }
+
+/* Markdown report */
+.prose-aegis { @apply text-sm leading-relaxed text-fg; }
+.prose-aegis h1 { @apply text-xl font-semibold mt-2 mb-4 pb-2 border-b border-ink-700; }
+.prose-aegis h2 { @apply text-base font-semibold mt-7 mb-3 text-fg; }
+.prose-aegis h3 { @apply text-sm font-semibold mt-5 mb-2; }
+.prose-aegis p { @apply my-2.5 text-fg; }
+.prose-aegis ul { @apply list-disc pl-5 my-2.5 space-y-1; }
+.prose-aegis ol { @apply list-decimal pl-5 my-2.5 space-y-1; }
+.prose-aegis code { @apply font-mono text-xs bg-ink-800 border border-ink-700 rounded px-1 py-0.5; }
+.prose-aegis pre { @apply bg-ink-850 border border-ink-700 rounded p-3 overflow-x-auto my-3; }
+.prose-aegis pre code { @apply bg-transparent border-0 p-0; }
+.prose-aegis a { @apply text-accent underline underline-offset-2; }
+.prose-aegis blockquote { @apply border-l-2 border-ink-600 pl-3 text-fg-muted my-3; }
+.prose-aegis table { @apply w-full border-collapse my-3 text-xs block overflow-x-auto; }
+.prose-aegis th { @apply text-left px-2.5 py-1.5 border border-ink-700 bg-ink-850 font-medium text-fg-muted whitespace-nowrap; }
+.prose-aegis td { @apply px-2.5 py-1.5 border border-ink-700 align-top; }
+.prose-aegis hr { @apply border-ink-700 my-5; }

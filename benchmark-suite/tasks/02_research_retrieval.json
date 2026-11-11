@@ -1,0 +1,115 @@
+[
+ {
+  "id": "retrieve_resampling",
+  "category": "research_retrieval",
+  "title": "Retrieve resampling literature",
+  "description": "Sources on oversampling and undersampling must be retrieved and cited.",
+  "grader": "expectations",
+  "objective": "Assess random oversampling and undersampling as remedies for class imbalance in classification.",
+  "dataset": {
+   "preset": "synthetic_imbalanced",
+   "n_rows": 1500
+  },
+  "budget": {
+   "max_hypotheses": 3,
+   "optuna_trials": 2,
+   "replication_splits": 3
+  },
+  "stages": [
+   "research"
+  ],
+  "expect": {
+   "sources_include": [
+    "chawla2002smote",
+    "drummond2003c45",
+    "he2009learning",
+    "elkan2001foundations"
+   ],
+   "no_fabricated_sources": true
+  }
+ },
+ {
+  "id": "retrieve_metrics",
+  "category": "research_retrieval",
+  "title": "Retrieve evaluation-metric literature",
+  "description": "Sources comparing precision-recall and ROC analysis must be retrieved.",
+  "grader": "expectations",
+  "objective": "Decide between precision-recall and ROC curves as evaluation metrics for imbalanced binary classifiers.",
+  "dataset": {
+   "preset": "synthetic_imbalanced",
+   "n_rows": 1500
+  },
+  "budget": {
+   "max_hypotheses": 3,
+   "optuna_trials": 2,
+   "replication_splits": 3
+  },
+  "stages": [
+   "research"
+  ],
+  "expect": {
+   "sources_include": [
+    "saito2015precision",
+    "davis2006relationship",
+    "he2009learning"
+   ],
+   "no_fabricated_sources": true
+  }
+ },
+ {
+  "id": "retrieve_leakage",
+  "category": "research_retrieval",
+  "title": "Retrieve leakage literature",
+  "description": "Sources on target leakage and selection bias must be retrieved.",
+  "grader": "expectations",
+  "objective": "Identify how target leakage and over-fitting in model selection bias performance estimates.",
+  "dataset": {
+   "preset": "synthetic_imbalanced",
+   "n_rows": 1500
+  },
+  "budget": {
+   "max_hypotheses": 3,
+   "optuna_trials": 2,
+   "replication_splits": 3
+  },
+  "stages": [
+   "research"
+  ],
+  "expect": {
+   "sources_include": [
+    "kaufman2012leakage",
+    "cawley2010overfitting"
+   ],
+   "no_fabricated_sources": true
+  }
+ },
+ {
+  "id": "retrieve_search",
+  "category": "research_retrieval",
+  "title": "Retrieve optimisation and statistics literature",
+  "description": "Sources on hyperparameter search and resampled-split inference must be retrieved.",
+  "grader": "expectations",
+  "objective": "Compare random search with model-based hyperparameter optimization and test differences over repeated train/test splits.",
+  "dataset": {
+   "preset": "synthetic_imbalanced",
+   "n_rows": 1500
+  },
+  "budget": {
+   "max_hypotheses": 3,
+   "optuna_trials": 2,
+   "replication_splits": 3
+  },
+  "stages": [
+   "research"
+  ],
+  "expect": {
+   "sources_include": [
+    "bergstra2012random",
+    "akiba2019optuna",
+    "nadeau2003inference",
+    "cawley2010overfitting"
+   ],
+   "no_fabricated_sources": true
+  }
+ }
+]

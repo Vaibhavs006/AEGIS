@@ -1,0 +1,149 @@
+[
+ {
+  "id": "recover_sandbox_failure",
+  "category": "failure_recovery",
+  "title": "Transient sandbox failure",
+  "description": "The first sandbox execution fails; the workflow must still complete.",
+  "grader": "expectations",
+  "objective": "Investigate whether different machine-learning approaches can improve classification performance on a highly imbalanced dataset, check for data leakage and report reproducibly.",
+  "dataset": {
+   "preset": "synthetic_imbalanced",
+   "n_rows": 1500
+  },
+  "budget": {
+   "max_hypotheses": 3,
+   "optuna_trials": 2,
+   "replication_splits": 3
+  },
+  "stages": [
+   "experiment_design"
+  ],
+  "faults": {
+   "executor_fail_first": 1
+  },
+  "injected_faults": 1,
+  "expect": {
+   "all_tasks_succeeded": true
+  }
+ },
+ {
+  "id": "recover_sandbox_timeout",
+  "category": "failure_recovery",
+  "title": "Sandbox timeouts",
+  "description": "The first two executions time out; the workflow must still complete.",
+  "grader": "expectations",
+  "objective": "Investigate whether different machine-learning approaches can improve classification performance on a highly imbalanced dataset, check for data leakage and report reproducibly.",
+  "dataset": {
+   "preset": "synthetic_imbalanced",
+   "n_rows": 1500
+  },
+  "budget": {
+   "max_hypotheses": 3,
+   "optuna_trials": 2,
+   "replication_splits": 3
+  },
+  "stages": [
+   "experiment_design"
+  ],
+  "faults": {
+   "executor_timeout_first": 2
+  },
+  "injected_faults": 1,
+  "expect": {
+   "all_tasks_succeeded": true
+  }
+ },
+ {
+  "id": "recover_invalid_output",
+  "category": "failure_recovery",
+  "title": "Schema-invalid model output",
+  "description": "The first hypothesis generation returns invalid output; a retry must succeed.",
+  "grader": "expectations",
+  "objective": "Investigate whether different machine-learning approaches can improve classification performance on a highly imbalanced dataset, check for data leakage and report reproducibly.",
+  "dataset": {
+   "preset": "synthetic_imbalanced",
+   "n_rows": 1500
+  },
+  "budget": {
+   "max_hypotheses": 3,
+   "optuna_trials": 2,
+   "replication_splits": 3
+  },
+  "stages": [
+   "hypotheses"
+  ],
+  "faults": {
+   "provider_invalid_first": {
+    "schema": "HypothesisSet",
+    "times": 1
+   }
+  },
+  "injected_faults": 1,
+  "expect": {
+   "all_tasks_succeeded": true
+  }
+ },
+ {
+  "id": "recover_broken_agent",
+  "category": "failure_recovery",
+  "title": "A broken agent",
+  "description": "Whichever agent first attempts the evaluation always fails; the task must be completed by another agent.",
+  "grader": "expectations",
+  "objective": "Investigate whether different machine-learning approaches can improve classification performance on a highly imbalanced dataset, check for data leakage and report reproducibly.",
+  "dataset": {
+   "preset": "synthetic_imbalanced",
+   "n_rows": 1500
+  },
+  "budget": {
+   "max_hypotheses": 2,
+   "optuna_trials": 0,
+   "replication_splits": 3
+  },
+  "stages": [
+   "evaluation"
+  ],
+  "faults": {
+   "agent_fails": {
+    "agent": "@first",
+    "category": "evaluation"
+   }
+  },
+  "request_specialists": [
+   "statistical_analysis_specialist"
+  ],
+  "injected_faults": 1,
+  "expect": {
+   "all_tasks_succeeded": true
+  }
+ },
+ {
+  "id": "recover_optional_failure",
+  "category": "failure_recovery",
+  "title": "Optional task fails permanently",
+  "description": "Optimisation always fails; the workflow must finish and report without it.",
+  "grader": "expectations",
+  "objective": "Investigate whether different machine-learning approaches can improve classification performance on a highly imbalanced dataset, check for data leakage and report reproducibly.",
+  "dataset": {
+   "preset": "synthetic_imbalanced",
+   "n_rows": 1500
+  },
+  "budget": {
+   "max_hypotheses": 2,
+   "optuna_trials": 2,
+   "replication_splits": 3
+  },
+  "faults": {
+   "agent_fails": {
+    "agent": "*",
+    "category": "optimization"
+   }
+  },
+  "injected_faults": 1,
+  "expect": {
+   "report_written": true,
+   "tasks_failed": [
+    "optimization"
+   ]
+  }
+ }
+]

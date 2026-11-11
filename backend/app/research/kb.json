@@ -1,0 +1,197 @@
+{
+  "_note": "Bundled knowledge base. Each entry is a real publication; the summaries and claims are paraphrases written for AEGIS and must be checked against the original before being cited. No URLs are stored because none were retrieved.",
+  "documents": [
+    {
+      "id": "he2009learning",
+      "title": "Learning from Imbalanced Data",
+      "citation": "He, H. and Garcia, E. A. (2009). Learning from Imbalanced Data. IEEE Transactions on Knowledge and Data Engineering, 21(9).",
+      "quality": 0.9,
+      "techniques": ["random_oversampling", "random_undersampling", "class_weighting", "evaluation_metrics"],
+      "summary": "Survey of learning under class imbalance. Reviews sampling methods, cost-sensitive learning, kernel-based and active learning approaches, and assessment metrics. Argues that overall accuracy is an inadequate measure when classes are imbalanced and discusses precision-recall and ROC analysis.",
+      "claims": [
+        {"text": "Overall accuracy is an inadequate assessment metric when class distributions are heavily skewed.", "supports": ["evaluation_metrics"], "cautions": []},
+        {"text": "Sampling methods and cost-sensitive methods are the two main families of remedies for class imbalance.", "supports": ["random_oversampling", "random_undersampling", "class_weighting"], "cautions": []},
+        {"text": "Random oversampling replicates minority examples and can lead to overfitting; random undersampling discards majority examples and can lose information.", "supports": [], "cautions": ["random_oversampling", "random_undersampling"]}
+      ]
+    },
+    {
+      "id": "chawla2002smote",
+      "title": "SMOTE: Synthetic Minority Over-sampling Technique",
+      "citation": "Chawla, N. V., Bowyer, K. W., Hall, L. O. and Kegelmeyer, W. P. (2002). SMOTE: Synthetic Minority Over-sampling Technique. Journal of Artificial Intelligence Research, 16.",
+      "quality": 0.9,
+      "techniques": ["random_oversampling", "random_undersampling"],
+      "summary": "Proposes creating synthetic minority-class examples rather than oversampling with replacement, and evaluates combinations of minority oversampling and majority undersampling in ROC space.",
+      "claims": [
+        {"text": "Combining minority over-sampling with majority under-sampling can achieve better classifier performance in ROC space than under-sampling the majority class alone.", "supports": ["random_oversampling"], "cautions": []},
+        {"text": "Oversampling with replacement was reported not to improve minority class recognition significantly in earlier work, which motivated synthetic examples.", "supports": [], "cautions": ["random_oversampling"]}
+      ]
+    },
+    {
+      "id": "drummond2003c45",
+      "title": "C4.5, Class Imbalance, and Cost Sensitivity: Why Under-Sampling Beats Over-Sampling",
+      "citation": "Drummond, C. and Holte, R. C. (2003). C4.5, Class Imbalance, and Cost Sensitivity: Why Under-Sampling Beats Over-Sampling. Workshop on Learning from Imbalanced Datasets II, ICML.",
+      "quality": 0.7,
+      "techniques": ["random_undersampling", "random_oversampling"],
+      "summary": "Compares under-sampling and over-sampling for decision tree learning using cost curves and reports that under-sampling produced a reasonable sensitivity to changes in misclassification cost while over-sampling was largely ineffective for the learner studied.",
+      "claims": [
+        {"text": "For the decision tree learner studied, under-sampling was more effective than over-sampling at making the classifier cost sensitive.", "supports": ["random_undersampling"], "cautions": ["random_oversampling"]}
+      ]
+    },
+    {
+      "id": "elkan2001foundations",
+      "title": "The Foundations of Cost-Sensitive Learning",
+      "citation": "Elkan, C. (2001). The Foundations of Cost-Sensitive Learning. Proceedings of the 17th International Joint Conference on Artificial Intelligence (IJCAI).",
+      "quality": 0.9,
+      "techniques": ["class_weighting", "threshold_tuning"],
+      "summary": "Formalises optimal decision making under unequal misclassification costs. Shows how the proportion of negative examples in training relates to the decision threshold and argues that changing the balance of training examples has little effect on classifiers produced by standard Bayesian and decision tree learners.",
+      "claims": [
+        {"text": "The optimal decision threshold depends on misclassification costs, so cost-sensitive decisions can be made by moving the threshold on estimated probabilities.", "supports": ["threshold_tuning"], "cautions": []},
+        {"text": "Rebalancing the training set has little effect on classifiers produced by standard Bayesian and decision tree learning methods.", "supports": [], "cautions": ["random_oversampling", "random_undersampling"]}
+      ]
+    },
+    {
+      "id": "king2001logistic",
+      "title": "Logistic Regression in Rare Events Data",
+      "citation": "King, G. and Zeng, L. (2001). Logistic Regression in Rare Events Data. Political Analysis, 9(2).",
+      "quality": 0.85,
+      "techniques": ["class_weighting"],
+      "summary": "Studies logistic regression when events are rare, describes how standard estimates can underestimate event probabilities, and presents corrections including weighting and prior correction.",
+      "claims": [
+        {"text": "Standard logistic regression can sharply underestimate the probability of rare events; weighting and prior correction are proposed remedies.", "supports": ["class_weighting"], "cautions": []}
+      ]
+    },
+    {
+      "id": "chen2004using",
+      "title": "Using Random Forest to Learn Imbalanced Data",
+      "citation": "Chen, C., Liaw, A. and Breiman, L. (2004). Using Random Forest to Learn Imbalanced Data. Technical Report 666, Department of Statistics, University of California, Berkeley.",
+      "quality": 0.7,
+      "techniques": ["tree_ensembles", "class_weighting"],
+      "summary": "Proposes two ways of adapting random forests to imbalanced data: balanced random forest, which down-samples the majority class for each tree, and weighted random forest, which places a heavier penalty on misclassifying the minority class.",
+      "claims": [
+        {"text": "Balanced and weighted random forests were proposed to improve minority-class prediction relative to a standard random forest.", "supports": ["tree_ensembles", "class_weighting"], "cautions": []}
+      ]
+    },
+    {
+      "id": "breiman2001random",
+      "title": "Random Forests",
+      "citation": "Breiman, L. (2001). Random Forests. Machine Learning, 45(1).",
+      "quality": 0.95,
+      "techniques": ["tree_ensembles"],
+      "summary": "Introduces random forests: ensembles of trees grown on bootstrap samples with random feature selection at each split, with out-of-bag estimates of error and variable importance.",
+      "claims": [
+        {"text": "Random forests combine many decorrelated trees and can model non-linear interactions that a linear model cannot represent.", "supports": ["tree_ensembles"], "cautions": []}
+      ]
+    },
+    {
+      "id": "friedman2001greedy",
+      "title": "Greedy Function Approximation: A Gradient Boosting Machine",
+      "citation": "Friedman, J. H. (2001). Greedy Function Approximation: A Gradient Boosting Machine. Annals of Statistics, 29(5).",
+      "quality": 0.95,
+      "techniques": ["gradient_boosting"],
+      "summary": "Develops gradient boosting as stagewise additive modelling by functional gradient descent, with regression trees as base learners.",
+      "claims": [
+        {"text": "Gradient boosting builds an additive model of trees in a stagewise fashion and is a strong learner for tabular prediction problems.", "supports": ["gradient_boosting"], "cautions": []}
+      ]
+    },
+    {
+      "id": "ke2017lightgbm",
+      "title": "LightGBM: A Highly Efficient Gradient Boosting Decision Tree",
+      "citation": "Ke, G., Meng, Q., Finley, T., Wang, T., Chen, W., Ma, W., Ye, Q. and Liu, T.-Y. (2017). LightGBM: A Highly Efficient Gradient Boosting Decision Tree. Advances in Neural Information Processing Systems 30.",
+      "quality": 0.9,
+      "techniques": ["gradient_boosting"],
+      "summary": "Describes a histogram-based gradient boosting implementation with gradient-based one-side sampling and exclusive feature bundling to speed up training.",
+      "claims": [
+        {"text": "Histogram-based split finding makes gradient boosted trees substantially faster to train with comparable accuracy.", "supports": ["gradient_boosting"], "cautions": []}
+      ]
+    },
+    {
+      "id": "saito2015precision",
+      "title": "The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets",
+      "citation": "Saito, T. and Rehmsmeier, M. (2015). The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets. PLoS ONE, 10(3).",
+      "quality": 0.9,
+      "techniques": ["evaluation_metrics"],
+      "summary": "Compares ROC and precision-recall plots on imbalanced data and argues that ROC plots can be visually misleading about classifier reliability under imbalance, whereas precision-recall plots reflect performance on the positive class.",
+      "claims": [
+        {"text": "On imbalanced datasets the precision-recall plot is more informative than the ROC plot for judging performance on the positive class.", "supports": ["evaluation_metrics"], "cautions": []}
+      ]
+    },
+    {
+      "id": "davis2006relationship",
+      "title": "The Relationship Between Precision-Recall and ROC Curves",
+      "citation": "Davis, J. and Goadrich, M. (2006). The Relationship Between Precision-Recall and ROC Curves. Proceedings of the 23rd International Conference on Machine Learning (ICML).",
+      "quality": 0.9,
+      "techniques": ["evaluation_metrics"],
+      "summary": "Establishes the formal relationship between ROC space and precision-recall space and discusses interpolation and area computation in PR space.",
+      "claims": [
+        {"text": "A curve dominates in ROC space if and only if it dominates in precision-recall space, but an algorithm that optimises ROC area is not guaranteed to optimise PR area.", "supports": ["evaluation_metrics"], "cautions": []}
+      ]
+    },
+    {
+      "id": "kaufman2012leakage",
+      "title": "Leakage in Data Mining: Formulation, Detection, and Avoidance",
+      "citation": "Kaufman, S., Rosset, S., Perlich, C. and Stitelman, O. (2012). Leakage in Data Mining: Formulation, Detection, and Avoidance. ACM Transactions on Knowledge Discovery from Data, 6(4).",
+      "quality": 0.9,
+      "techniques": ["leakage_detection"],
+      "summary": "Defines leakage as the introduction of information about the target that should not be legitimately available, analyses its sources, and proposes practices for detecting and avoiding it.",
+      "claims": [
+        {"text": "Leakage introduces information about the target that would not be available at prediction time and leads to overestimated performance.", "supports": ["leakage_detection"], "cautions": []},
+        {"text": "Features that are implausibly predictive on their own are a warning sign that warrants investigation.", "supports": ["leakage_detection"], "cautions": []}
+      ]
+    },
+    {
+      "id": "cawley2010overfitting",
+      "title": "On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation",
+      "citation": "Cawley, G. C. and Talbot, N. L. C. (2010). On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation. Journal of Machine Learning Research, 11.",
+      "quality": 0.9,
+      "techniques": ["model_selection", "hyperparameter_optimization"],
+      "summary": "Shows that over-fitting the model selection criterion can bias performance estimates, and argues that model selection must be treated as part of the fitting procedure and evaluated on data not used for selection.",
+      "claims": [
+        {"text": "Selecting models or hyperparameters on the same data used to report performance produces optimistically biased estimates.", "supports": ["model_selection"], "cautions": ["hyperparameter_optimization"]}
+      ]
+    },
+    {
+      "id": "bergstra2012random",
+      "title": "Random Search for Hyper-Parameter Optimization",
+      "citation": "Bergstra, J. and Bengio, Y. (2012). Random Search for Hyper-Parameter Optimization. Journal of Machine Learning Research, 13.",
+      "quality": 0.9,
+      "techniques": ["hyperparameter_optimization"],
+      "summary": "Shows empirically and theoretically that random search is more efficient than grid search for hyperparameter optimisation because only a few hyperparameters typically matter.",
+      "claims": [
+        {"text": "Random search is a strong baseline for hyperparameter optimisation and is more efficient than grid search when few hyperparameters matter.", "supports": ["hyperparameter_optimization"], "cautions": []}
+      ]
+    },
+    {
+      "id": "akiba2019optuna",
+      "title": "Optuna: A Next-generation Hyperparameter Optimization Framework",
+      "citation": "Akiba, T., Sano, S., Yanase, T., Ohta, T. and Koyama, M. (2019). Optuna: A Next-generation Hyperparameter Optimization Framework. Proceedings of the 25th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining.",
+      "quality": 0.85,
+      "techniques": ["hyperparameter_optimization"],
+      "summary": "Presents a define-by-run hyperparameter optimisation framework with pluggable samplers, including the tree-structured Parzen estimator, and pruning of unpromising trials.",
+      "claims": [
+        {"text": "Model-based samplers such as the tree-structured Parzen estimator use the history of completed trials to propose new configurations.", "supports": ["hyperparameter_optimization"], "cautions": []}
+      ]
+    },
+    {
+      "id": "nadeau2003inference",
+      "title": "Inference for the Generalization Error",
+      "citation": "Nadeau, C. and Bengio, Y. (2003). Inference for the Generalization Error. Machine Learning, 52(3).",
+      "quality": 0.9,
+      "techniques": ["statistical_comparison"],
+      "summary": "Analyses variance estimators for repeated train/test resampling and proposes a corrected resampled t-test that accounts for the overlap between training sets.",
+      "claims": [
+        {"text": "Naive t-tests over repeated random train/test splits underestimate variance because the training sets overlap; a corrected variance estimate is required.", "supports": ["statistical_comparison"], "cautions": []}
+      ]
+    },
+    {
+      "id": "niculescu2005predicting",
+      "title": "Predicting Good Probabilities with Supervised Learning",
+      "citation": "Niculescu-Mizil, A. and Caruana, R. (2005). Predicting Good Probabilities with Supervised Learning. Proceedings of the 22nd International Conference on Machine Learning (ICML).",
+      "quality": 0.9,
+      "techniques": ["threshold_tuning", "calibration"],
+      "summary": "Examines the calibration of probabilities predicted by several learning methods and evaluates Platt scaling and isotonic regression as corrections.",
+      "claims": [
+        {"text": "Different learning methods produce differently calibrated probabilities, so a fixed 0.5 threshold is not equally appropriate across models.", "supports": ["threshold_tuning", "calibration"], "cautions": []}
+      ]
+    }
+  ]
+}
