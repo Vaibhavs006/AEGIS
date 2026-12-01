@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
 from sqlalchemy import func, select
 
@@ -53,7 +55,7 @@ def test_report_contains_only_labelled_measured_content(finished) -> None:
                 m.GeneratedArtifact.workflow_id == finished, m.GeneratedArtifact.kind == "report"
             )
         )
-        text = open(report.path).read()
+        text = Path(report.path).read_text()
         evaluation = [t for t in tasks_of(db, finished).values() if t.category == "evaluation"][-1].result
     assert "Synthetic data" in text and "Simulated execution" in text and "Rule-based reasoning" in text
     selected = next(c for c in evaluation["comparisons"] if c["experiment_key"] == evaluation["selected_key"])

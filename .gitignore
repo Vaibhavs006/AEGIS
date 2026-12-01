@@ -9,3 +9,4 @@ node_modules/
 frontend/dist/
 .DS_Store
 .claude/
+benchmark-suite/reports/20261111-040913-e41a03.*

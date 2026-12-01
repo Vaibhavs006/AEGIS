@@ -111,6 +111,9 @@ Five ablations remove one component from D: memory, review, dynamic agents, lear
 
 ## Limitations
 
+* The commit hash recorded in this batch (`78547b7`) comes from an unrelated enclosing
+  repository: the batch ran before this project had its own. It does not identify AEGIS code.
+
 * With the mock provider every reasoning step is rule-based. The benchmark measures the
   coordination machinery, not language-model reasoning. Running it with
   `AEGIS_BENCHMARK_PROVIDER=anthropic` is supported by the harness but has not been done.

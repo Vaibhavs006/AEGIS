@@ -32,7 +32,7 @@ function SystemStatus() {
         <>
           <div className="flex justify-between"><span>LLM provider</span><span className={data.llm_provider === "mock" ? "text-warn" : "text-fg"}>{data.llm_provider}</span></div>
           <div className="flex justify-between"><span>Executor</span><span className={data.executor === "mock" ? "text-warn" : "text-fg"}>{data.executor}</span></div>
-          <div className="flex justify-between"><span>Sandbox</span><span className={data.checks.sandbox === "ok" ? "text-fg" : "text-warn"}>{data.checks.sandbox ?? "—"}</span></div>
+          <div className="flex justify-between"><span>Sandbox</span><span title={data.checks.sandbox} className={data.checks.sandbox === "ok" ? "text-fg" : "text-warn"}>{data.checks.sandbox?.split(":")[0] ?? "—"}</span></div>
         </>
       )}
     </div>
